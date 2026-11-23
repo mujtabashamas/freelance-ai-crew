@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "run_at": {
+      "type": "string"
+    },
+    "cutoff": {
+      "type": "string"
+    },
+    "searches_completed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unique_jobs_reviewed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "qualified_jobs": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "Apply"
+            ]
+          },
+          "attack_class": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "total_score": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 50
+          },
+          "niche_fit_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "proof_match_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "proof_match_kind": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "adjacent",
+              "unknown"
+            ]
+          },
+          "screening_evidence_complete": {
+            "type": "boolean"
+          },
+          "client_quality_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "competition_quality_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "contract_upside_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "contract_type": {
+            "type": "string"
+          },
+          "budget_summary": {
+            "type": "string"
+          },
+          "proposal_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "interviews": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invites": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "connects_cost": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "client_country": {
+            "type": "string"
+          },
+          "preferred_locations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "location_required": {
+            "type": "boolean"
+          },
+          "location_evidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "platform_eligible"
+            ]
+          },
+          "payment_verified": {
+            "type": "boolean"
+          },
+          "client_jobs_with_hires": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "client_total_spend_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "client_relevant_posting_evidence": {
+            "type": "string"
+          },
+          "closest_proof": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "buyer_evaluation": {
+            "type": "string"
+          },
+          "recommended_bid": {
+            "type": "string"
+          },
+          "pricing_rationale": {
+            "type": "string"
+          },
+          "proposal": {
+            "type": "string"
+          },
+          "screening_question_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "screening_answers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "question": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ]
+            }
+          },
+          "quick_win": {
+            "type": "boolean",
+            "description": "True when the job is a quick win: small, well-specified, low competition, and deliverable, even though its score is below the Apply minimum."
+          }
+        },
+        "required": [
+          "job_id",
+          "url",
+          "title",
+          "published_at",
+          "decision",
+          "attack_class",
+          "total_score",
+          "niche_fit_score",
+          "proof_match_score",
+          "proof_match_kind",
+          "screening_evidence_complete",
+          "client_quality_score",
+          "competition_quality_score",
+          "contract_upside_score",
+          "contract_type",
+          "budget_summary",
+          "proposal_count",
+          "interviews",
+          "invites",
+          "connects_cost",
+          "client_country",
+          "preferred_locations",
+          "location_required",
+          "location_evidence",
+          "payment_verified",
+          "client_jobs_with_hires",
+          "client_total_spend_usd",
+          "client_relevant_posting_evidence",
+          "closest_proof",
+          "reason",
+          "buyer_evaluation",
+          "recommended_bid",
+          "pricing_rationale",
+          "proposal",
+          "screening_question_count",
+          "screening_answers",
+          "quick_win"
+        ]
+      }
+    },
+    "review_jobs": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": "string"
+          },
+          "total_score": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 50
+          },
+          "budget_summary": {
+            "type": "string"
+          },
+          "client_country": {
+            "type": "string"
+          },
+          "payment_verified": {
+            "type": "boolean"
+          },
+          "can_apply": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "proposal_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "invites": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "closest_proof": {
+            "type": "string"
+          },
+          "proof_match_kind": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "adjacent",
+              "unknown"
+            ]
+          },
+          "review_reason": {
+            "type": "string"
+          },
+          "proposal_draft": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "url",
+          "title",
+          "published_at",
+          "total_score",
+          "budget_summary",
+          "client_country",
+          "payment_verified",
+          "can_apply",
+          "proposal_count",
+          "invites",
+          "closest_proof",
+          "proof_match_kind",
+          "review_reason",
+          "proposal_draft"
+        ]
+      }
+    },
+    "rejection_summary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "run_at",
+    "cutoff",
+    "searches_completed",
+    "unique_jobs_reviewed",
+    "qualified_jobs",
+    "review_jobs",
+    "rejection_summary"
+  ]
+}

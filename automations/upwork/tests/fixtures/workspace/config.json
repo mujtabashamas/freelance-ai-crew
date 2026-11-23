@@ -1,0 +1,125 @@
+{
+  "account_org_uid": "1000000000000000001",
+  "freelancer_name": "Alex Rivera",
+  "freelancer_sign_off": "Alex",
+  "freelancer_country": "Pakistan",
+  "proof_names": [
+    "Northwind Docs",
+    "Harbor Intake",
+    "Pipeline CRM"
+  ],
+  "portfolio_rules": [
+    {
+      "keywords": [
+        "trading",
+        "token",
+        "solana",
+        "defi"
+      ],
+      "titles": [
+        "FinTech Trading Platform | Real-Time Dashboard (Full-Stack)"
+      ]
+    },
+    {
+      "keywords": [
+        "fintech",
+        "payment",
+        "payments",
+        "lending",
+        "banking",
+        "wallet"
+      ],
+      "titles": [
+        "FinTech SaaS Platform | Financial Management & Payments Dashboard",
+        "FinTech Trading Platform | Real-Time Dashboard (Full-Stack)"
+      ]
+    },
+    {
+      "keywords": [
+        "voice agent",
+        "voice ai",
+        "vapi",
+        "retell",
+        "twilio",
+        "call routing",
+        "admissions"
+      ],
+      "titles": [
+        "Harbor Intake - AI Voice Agent, Admissions CRM & Lead Management SaaS"
+      ]
+    },
+    {
+      "keywords": [
+        "sales crm",
+        "lead scoring",
+        "sales pipeline",
+        "lead management",
+        "crm automation"
+      ],
+      "titles": [
+        "AI Sales CRM | Automated Lead Scoring & Pipeline Assistant (AI Agent)"
+      ]
+    },
+    {
+      "keywords": [
+        "legal",
+        "legal-tech",
+        "legal document",
+        "legal letter"
+      ],
+      "titles": [
+        "LetterDesk | AI Legal Letter Generator | Full-Stack Legal-Tech SaaS"
+      ]
+    }
+  ],
+  "portfolio_default_order": [
+    "Harbor Intake - AI Voice Agent, Admissions CRM & Lead Management SaaS",
+    "AI Sales CRM | Automated Lead Scoring & Pipeline Assistant (AI Agent)",
+    "FinTech SaaS Platform | Financial Management & Payments Dashboard",
+    "FinTech Trading Platform | Real-Time Dashboard (Full-Stack)",
+    "LetterDesk | AI Legal Letter Generator | Full-Stack Legal-Tech SaaS"
+  ],
+  "interval_seconds": 600,
+  "maximum_lookback_seconds": 43200,
+  "maximum_manual_lookback_seconds": 43200,
+  "maximum_alerts_per_run": 10,
+  "maximum_review_alerts_per_run": 0,
+  "maximum_review_jobs_per_run": 20,
+  "expected_searches_per_run": 10,
+  "minimum_score": 30,
+  "minimum_review_score": 30,
+  "maximum_client_invites": 0,
+  "target_hourly_rate_usd": 50,
+  "minimum_hourly_rate_usd": 25,
+  "minimum_fixed_budget_usd": 300,
+  "excluded_client_countries": [
+    "Pakistan",
+    "India"
+  ],
+  "notify_when_empty": false,
+  "evaluator_timeout_seconds": 2700,
+  "claude_model": "claude-sonnet-5-5",
+  "evaluator_max_budget_usd": 5,
+  "prefilter_max_proposals": 50,
+  "prefilter_require_budget": false,
+  "prefilter_min_client_rating": 4.0,
+  "early_alerts": false,
+  "maximum_early_alerts_per_run": 10,
+  "active_windows": [
+    [
+      "08:00",
+      "22:00"
+    ]
+  ],
+  "active_windows_timezone": "UTC",
+  "alerts_only": true,
+  "minimum_client_hire_rate_percent": 40,
+  "hire_rate_minimum_posts": 5,
+  "invite_pattern_small_fixed_usd": 1000,
+  "maximum_proposal_words": 250,
+  "quick_job_fixed_usd": 500,
+  "quick_job_max_proposals": 20,
+  "minimum_client_feedback_given": 4.5,
+  "client_feedback_minimum_samples": 3,
+  "budget_gates": true
+}

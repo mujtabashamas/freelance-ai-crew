@@ -1,0 +1,9 @@
+runtime/
+private/
+*.env.zip
+*.local.json
+slack-app/node_modules/
+mcp-client/node_modules/
+__pycache__/
+tests/__pycache__/
+*.log

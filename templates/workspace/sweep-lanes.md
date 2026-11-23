@@ -1,0 +1,1 @@
+Lane discipline: favor [YOUR LANES IN ORDER, for example AI agents, AI features inside an existing product, RAG and document search]. A job that requires [TOOLS YOU DO NOT USE] is a Skip. Score niche fit at 5/10 or lower for a job outside these lanes unless the brief names a concrete workflow and close proof exists.
