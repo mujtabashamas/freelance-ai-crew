@@ -76,7 +76,7 @@ Scan the draft for dashes, banned phrases and anything not in the proof vault. S
 ## Step 7: Submit (only when the user asks)
 
 1. Check for an existing invitation and proposal first (`list_freelancer_proposals`).
-2. Suggest the closest portfolio highlights from `list_highlights` and ask about file attachments.
+2. Always attach highlights, never leave them empty. From `list_highlights` pick up to four in total: 1 to 3 portfolio projects that best match the job, plus the best matching past Upwork contracts that carry a good client review (5.0, with a comment if possible; never one below 4.5). Add relevant certificates when they fit the job. Show each choice and why in the preview, and ask about file attachments.
 3. Call `manage_proposals` `create` with the numeric job id, the saved letter, the bid and any screening answers.
 4. Show the full preview: letter, answers, bid, Connects cost and balance, boost bids, unmet qualifications.
 5. Submit with `confirm_preview` only after the user types a fresh `I CONFIRM` for that exact preview. Earlier or blanket approvals do not count.
