@@ -33,3 +33,6 @@ node_modules/
 
 # Standalone product repos kept here, each with its own git history
 /products/
+
+# Local Claude session launcher
+/resume.sh
