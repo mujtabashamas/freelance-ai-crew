@@ -1,4 +1,4 @@
-# Freelance GTM
+# Freelance Crew
 
 One repository, one folder per freelance platform, nothing shared between platforms except the tooling. Today: Upwork (full automation) and Fiverr (seller-side runbook and skill). New platforms get their own `automations/<platform>/`, `templates/<platform>/` and `workspaces/<platform>/`.
 
@@ -32,8 +32,8 @@ Your personal data never enters this repository. `workspaces/` is ignored by git
 ## Quick start
 
 ```bash
-git clone https://github.com/mujtabashamas/upwork-gtm.git freelance-gtm
-cd freelance-gtm
+git clone https://github.com/mujtabashamas/freelance-crew.git freelance-crew
+cd freelance-crew
 python3 scripts/init_workspace.py --name "Your Name" --country "Your Country"
 ```
 
