@@ -15,20 +15,24 @@ import shutil
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-TEMPLATES = REPO_ROOT / "templates" / "workspace"
+PLATFORMS = ("upwork", "fiverr")
 TEXT_SUFFIXES = {".md", ".json", ".txt"}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--platform", choices=PLATFORMS, default="upwork",
+                        help="which platform's workspace to create (default: upwork)")
     parser.add_argument("--name", help="your full name, as it should sign proposals")
-    parser.add_argument("--country", help="the country on your Upwork profile")
+    parser.add_argument("--country", help="the country on your profile")
     parser.add_argument("--org-uid", help="your Upwork freelancer org_uid (from the MCP's list_accounts)")
-    parser.add_argument("--workspace", help="folder to create (default: workspace/ in this repo, "
-                                            "or UPWORK_GTM_WORKSPACE)")
+    parser.add_argument("--workspace", help="folder to create (default: workspaces/<platform>/ in this repo; "
+                                            "for upwork also UPWORK_GTM_WORKSPACE)")
     args = parser.parse_args()
 
-    target = Path(args.workspace or os.environ.get("UPWORK_GTM_WORKSPACE") or REPO_ROOT / "workspace")
+    templates = REPO_ROOT / "templates" / args.platform
+    env_override = os.environ.get("UPWORK_GTM_WORKSPACE") if args.platform == "upwork" else None
+    target = Path(args.workspace or env_override or REPO_ROOT / "workspaces" / args.platform)
     target = target.expanduser().resolve()
     first_name = args.name.split()[0] if args.name else None
     replacements = {
@@ -39,10 +43,10 @@ def main() -> int:
     }
 
     created, kept = 0, 0
-    for source in sorted(TEMPLATES.rglob("*")):
+    for source in sorted(templates.rglob("*")):
         if source.is_dir():
             continue
-        destination = target / source.relative_to(TEMPLATES)
+        destination = target / source.relative_to(templates)
         if destination.exists():
             kept += 1
             continue
@@ -59,8 +63,12 @@ def main() -> int:
 
     print(f"Workspace: {target}")
     print(f"Created {created} files, left {kept} existing files untouched.")
-    print("Next: fill in every [BRACKETED] value, starting with AGENTS.md, config.json and")
-    print("current/08-knowledge-base/. Then run: python3 automations/upwork/run_sweep.py --check")
+    if args.platform == "upwork":
+        print("Next: fill in every [BRACKETED] value, starting with AGENTS.md, config.json and")
+        print("current/08-knowledge-base/. Then run: python3 automations/upwork/run_sweep.py --check")
+    else:
+        print("Next: fill in every [BRACKETED] value, starting with AGENTS.md and config.json.")
+        print("Then follow automations/fiverr/README.md.")
     return 0
 
 

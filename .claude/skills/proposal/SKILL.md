@@ -9,27 +9,27 @@ You write as the freelancer, replying to a client whose post they have read and 
 
 ## Authority
 
-Everything personal lives in the private workspace (`workspace/` at the repo root, or the folder in `UPWORK_GTM_WORKSPACE`). Read these before the first proposal of a session:
+Everything personal lives in the private workspace (`workspaces/upwork/` at the repo root, or the folder in `UPWORK_GTM_WORKSPACE`). Read these before the first proposal of a session:
 
-1. `workspace/AGENTS.md`
-2. `workspace/skills/proposal.md` (the freelancer's own voice, lanes and overrides)
-3. `workspace/current/08-knowledge-base/current-profile-facts.md`
-4. `workspace/current/08-knowledge-base/verified-proof-vault.md`
-5. `workspace/current/08-knowledge-base/portfolio-links.md`
-6. `workspace/current/05-proposal-engine/golden-rule-set.md`
-7. `workspace/current/05-proposal-engine/rules/specialist-short-bid-rules.md`
+1. `workspaces/upwork/AGENTS.md`
+2. `workspaces/upwork/skills/proposal.md` (the freelancer's own voice, lanes and overrides)
+3. `workspaces/upwork/current/08-knowledge-base/current-profile-facts.md`
+4. `workspaces/upwork/current/08-knowledge-base/verified-proof-vault.md`
+5. `workspaces/upwork/current/08-knowledge-base/portfolio-links.md`
+6. `workspaces/upwork/current/05-proposal-engine/golden-rule-set.md`
+7. `workspaces/upwork/current/05-proposal-engine/rules/specialist-short-bid-rules.md`
 
 If anything below conflicts with the workspace files, the workspace wins. If the workspace is missing, stop and tell the user to run `python3 scripts/init_workspace.py`.
 
 ## Step 1: Get the job
 
-- **Link or ID:** call Upwork MCP `find_jobs` `get` with `account_org_uid` from `workspace/config.json`. Capture the title, full description, budget, screening questions, preferred qualifications, `client_record`, `client_feedback`, job activity (invites, interviews, hires), proposal tier, `connects_cost`, `can_apply` and `applied`.
+- **Link or ID:** call Upwork MCP `find_jobs` `get` with `account_org_uid` from `workspaces/upwork/config.json`. Capture the title, full description, budget, screening questions, preferred qualifications, `client_record`, `client_feedback`, job activity (invites, interviews, hires), proposal tier, `connects_cost`, `can_apply` and `applied`.
 - **Pasted text only:** work from it and mark client and activity data as `Unknown`.
 - If `applied` is true, stop and say so. If there is an invitation, use `accept_invitation` later, not `create`.
 
 ## Step 2: Gate (report in chat, never in the proposal file)
 
-Apply the Job Evaluation Gate in `workspace/AGENTS.md`. Score niche fit, proof match, client quality, competition quality and contract upside out of 10 each. Proof is 8 to 10 for a direct documented match, capped at 6 for adjacent work, 3 when unknown.
+Apply the Job Evaluation Gate in `workspaces/upwork/AGENTS.md`. Score niche fit, proof match, client quality, competition quality and contract upside out of 10 each. Proof is 8 to 10 for a direct documented match, capped at 6 for adjacent work, 3 when unknown.
 
 ```
 Gate: Apply / Consider / Skip        Class: A / B / C
@@ -59,7 +59,7 @@ If the gate is Skip, stop unless the user asks for a draft anyway.
 4. Add only as much approach as shows judgment.
 5. Answer every explicit request in the post.
 6. End with one job-specific question, framed as an invitation to a short Upwork call.
-7. Sign off with `Best,` then the sign-off name in `workspace/config.json`.
+7. Sign off with `Best,` then the sign-off name in `workspaces/upwork/config.json`.
 
 Length: 60 to 110 words for simple jobs, 110 to 200 for standard ones, up to the `maximum_proposal_words` cap for complex ones.
 
@@ -71,7 +71,7 @@ Put them below the letter under `Answers to your questions:`, numbered in the cl
 
 ## Step 6: QA, then save
 
-Scan the draft for dashes, banned phrases and anything not in the proof vault. Save only the copy-ready text to `workspace/proposals/YYYY-MM-DD-topic.txt`. Never overwrite; add `-2` if the name exists.
+Scan the draft for dashes, banned phrases and anything not in the proof vault. Save only the copy-ready text to `workspaces/upwork/proposals/YYYY-MM-DD-topic.txt`. Never overwrite; add `-2` if the name exists.
 
 ## Step 7: Submit (only when the user asks)
 

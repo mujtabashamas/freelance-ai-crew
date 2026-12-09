@@ -1,5 +1,5 @@
 # The freelancer's private workspace: rules, proof, proposals, config. Never commit it.
-/workspace/
+/workspaces/
 
 # Machine-local automation state
 automations/upwork/runtime/

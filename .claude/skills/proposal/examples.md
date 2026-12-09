@@ -1,6 +1,6 @@
 # Proposal Examples
 
-These show the shape, not the words. Put your own best letters in `workspace/skills/proposal-examples.md`; those are the ones the skill and the sweep learn your voice from.
+These show the shape, not the words. Put your own best letters in `workspaces/upwork/skills/proposal-examples.md`; those are the ones the skill and the sweep learn your voice from.
 
 ## Standard technical job (about 130 words)
 

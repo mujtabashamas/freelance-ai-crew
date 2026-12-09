@@ -2,7 +2,7 @@
 
 The engine (this repository) holds no personal data. Everything about the freelancer, such as
 rules, proof, proposals, tracking and `config.json`, lives in a workspace folder that git ignores.
-By default that is `workspace/` at the repository root; set `UPWORK_GTM_WORKSPACE` to use another
+By default that is `workspaces/upwork/` at the repository root; set `UPWORK_GTM_WORKSPACE` to use another
 folder. Create one with `python3 scripts/init_workspace.py`.
 """
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 AUTOMATION_DIR = Path(__file__).resolve().parent
 REPO_ROOT = AUTOMATION_DIR.parents[1]
-WORKSPACE = Path(os.environ.get("UPWORK_GTM_WORKSPACE") or REPO_ROOT / "workspace").expanduser()
+WORKSPACE = Path(os.environ.get("UPWORK_GTM_WORKSPACE") or REPO_ROOT / "workspaces" / "upwork").expanduser()
 CONFIG_PATH = WORKSPACE / "config.json"
 
 

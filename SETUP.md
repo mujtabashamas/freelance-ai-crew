@@ -28,7 +28,7 @@ Start `claude` in this folder, run `/mcp`, and complete the Upwork sign-in. Then
 python3 scripts/init_workspace.py --name "Your Name" --country "Your Country" --org-uid YOUR_FREELANCER_ORG_UID
 ```
 
-This copies the starter files into `workspace/`, which git ignores. Running it again never overwrites your files.
+This copies the starter files into `workspaces/upwork/`, which git ignores. Running it again never overwrites your files.
 
 To keep the workspace somewhere else (for example in its own private repository), set `UPWORK_GTM_WORKSPACE=/path/to/folder` in your shell profile and pass `--workspace` the same path.
 
@@ -38,15 +38,15 @@ Work through these in order. Every `[BRACKETED]` value needs replacing.
 
 | File | What to put in it |
 |---|---|
-| `workspace/config.json` | Your org id, name, sign-off, country, rate and floors, alert score, active hours and timezone, excluded client countries |
-| `workspace/AGENTS.md` | Your profile facts, positioning and pricing rules |
-| `workspace/current/08-knowledge-base/current-profile-facts.md` | What your live profile says today |
-| `workspace/current/08-knowledge-base/verified-proof-vault.md` | Each project you may cite, with numbers you can back up |
-| `workspace/current/08-knowledge-base/portfolio-links.md` | Live links you are allowed to show |
-| `workspace/current/07-tracking/saved-searches-v1.md` | Your search lanes. Keep the headings and `MCP searches` blocks |
-| `workspace/sweep-lanes.md` | One paragraph telling the scorer which lanes you favour |
-| `workspace/skills/proposal.md` | Your voice, lanes and limits |
-| `workspace/skills/proposal-examples.md` | Two to four of your own letters that earned replies |
+| `workspaces/upwork/config.json` | Your org id, name, sign-off, country, rate and floors, alert score, active hours and timezone, excluded client countries |
+| `workspaces/upwork/AGENTS.md` | Your profile facts, positioning and pricing rules |
+| `workspaces/upwork/current/08-knowledge-base/current-profile-facts.md` | What your live profile says today |
+| `workspaces/upwork/current/08-knowledge-base/verified-proof-vault.md` | Each project you may cite, with numbers you can back up |
+| `workspaces/upwork/current/08-knowledge-base/portfolio-links.md` | Live links you are allowed to show |
+| `workspaces/upwork/current/07-tracking/saved-searches-v1.md` | Your search lanes. Keep the headings and `MCP searches` blocks |
+| `workspaces/upwork/sweep-lanes.md` | One paragraph telling the scorer which lanes you favour |
+| `workspaces/upwork/skills/proposal.md` | Your voice, lanes and limits |
+| `workspaces/upwork/skills/proposal-examples.md` | Two to four of your own letters that earned replies |
 
 Settings worth understanding in `config.json`:
 

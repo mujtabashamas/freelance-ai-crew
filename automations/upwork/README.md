@@ -14,17 +14,17 @@ journalctl --user -u aiovix-upwork-sweep.service -f        # live log
 
 Each run covers everything since the last successful run (up to 12 hours). Runs with no new
 candidate jobs skip Claude and cost nothing. Scheduled sweeps use `claude_model` from
-`workspace/config.json` (Sonnet 5.5, capped by `evaluator_max_budget_usd`). The owner removed the former
+`workspaces/upwork/config.json` (Sonnet 5.5, capped by `evaluator_max_budget_usd`). The owner removed the former
 `scheduled_workflow_approved` switch on 2026-09-29.
 
 This directory contains the executable Upwork automation. It uses the strategy, proof, proposal,
-and tracking material in the private `workspace/` folder while keeping machine-specific runtime data here.
+and tracking material in the private `workspaces/upwork/` folder while keeping machine-specific runtime data here.
 
 ## What It Does
 
 Job scoring and proposal drafting run through the Claude Code CLI (`claude -p` with read-only
 `Read`, `Grep`, and `Glob` tools, no MCP servers, and structured JSON output), so the evaluator can
-read `workspace/AGENTS.md`, the proof vault, and the `/proposal` skill. Codex is no longer used.
+read `workspaces/upwork/AGENTS.md`, the proof vault, and the `/proposal` skill. Codex is no longer used.
 Search lanes use precise title and skill searches defined in each lane's `MCP searches` block.
 
 
@@ -69,7 +69,7 @@ The owner does not wait for a run to finish. As soon as a job passes the local f
 age, budget, proposal tier, client facts, invites and interviews, and Connects cost. Scoring
 and drafting continue, and a qualifying job then gets the full card as before. Each job is
 announced once (`notified_early_job_ids` in `runtime/state.json`), newest first, up to
-`maximum_early_alerts_per_run`. Set `early_alerts` to `false` in `workspace/config.json` to turn them off.
+`maximum_early_alerts_per_run`. Set `early_alerts` to `false` in `workspaces/upwork/config.json` to turn them off.
 Dry runs and the on-demand command do not send them.
 
 ## Run the Complete Workflow On Demand
@@ -84,7 +84,7 @@ automations/upwork/upwork-on-demand --all
 ```
 
 Search IDs are the two-digit headings in
-`workspace/current/07-tracking/saved-searches-v1.md`. The default lookback is 12 hours. Use
+`workspaces/upwork/current/07-tracking/saved-searches-v1.md`. The default lookback is 12 hours. Use
 `--lookback-hours N` for a shorter window or `--dry-run` to evaluate and save the report without
 posting qualified jobs to Slack.
 
@@ -118,7 +118,7 @@ tail -f automations/upwork/runtime/manual-sweep.stderr.log
 `start` calls `manual_control.py install`, which writes one plist,
 `~/Library/LaunchAgents/com.aiovix.upwork-sweep.plist`, and loads it. launchd runs
 `run_sweep.py --scheduled` every `interval_seconds` (600). With `--scheduled` the sweep exits at
-once outside `active_windows` in `workspace/config.json` (times are read in `active_windows_timezone`).
+once outside `active_windows` in `workspaces/upwork/config.json` (times are read in `active_windows_timezone`).
 The first run of a window covers everything posted since the last completed run, up to 12 hours.
 launchd cannot run while the Mac is asleep or shut down; a missed run fires once on wake.
 
@@ -186,7 +186,7 @@ AI, prepare a proposal, or submit anything:
 python3 automations/upwork/manual_job_search.py --search 08
 ```
 
-Search IDs are the two-digit headings in `workspace/current/07-tracking/saved-searches-v1.md`.
+Search IDs are the two-digit headings in `workspaces/upwork/current/07-tracking/saved-searches-v1.md`.
 You can also ask Claude to run one specific search, for example, “Run Upwork search 08.” Each
 invocation makes one user-directed MCP search only. Review the returned posting yourself, then
 request a separate review or proposal draft for a specific job if wanted.
@@ -289,7 +289,7 @@ Uninstalling the services intentionally retains Keychain credentials.
 
 ## Quick Jobs And The Client-Feedback Gate
 
-Owner decision, 2026-11-23. Settings in `workspace/config.json`:
+Owner decision, 2026-11-23. Settings in `workspaces/upwork/config.json`:
 
 - `minimum_fixed_budget_usd` (100): the fixed-price floor at the row stage.
 - `quick_job_fixed_usd` (500): a fixed job under this is a quick job. It needs a proven hirer, and it is dropped once its proposal tier is above `quick_job_max_proposals` (20, which in practice means the 50+ tier).

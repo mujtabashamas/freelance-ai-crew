@@ -1,4 +1,8 @@
-# Upwork GTM
+# Freelance GTM
+
+One repository, one folder per freelance platform, nothing shared between platforms except the tooling. Today: Upwork (full automation) and Fiverr (seller-side runbook and skill). New platforms get their own `automations/<platform>/`, `templates/<platform>/` and `workspaces/<platform>/`.
+
+## Upwork
 
 A working system for finding, screening and bidding on Upwork jobs with Claude Code and Upwork's official MCP server. It was built for one freelancer's daily use and split so that anyone can run it with their own profile.
 
@@ -16,18 +20,20 @@ What it never does: apply on its own. A proposal goes out only after you see the
 |---|---|---|
 | `automations/upwork/` | yes | The sweep, Slack alerts, setup scripts and tests |
 | `.claude/skills/` | yes | The generic `/proposal` and `/uma` skills |
-| `templates/workspace/` | yes | Starter files for a new workspace |
-| `scripts/init_workspace.py` | yes | Creates your workspace from the templates |
+| `automations/fiverr/` | yes | Fiverr seller runbook (gallery, portfolio, certifications) |
+| `.claude/skills/fiverr/` | yes | The `/fiverr` skill |
+| `templates/upwork/`, `templates/fiverr/` | yes | Starter files for a new workspace, one set per platform |
+| `scripts/init_workspace.py` | yes | Creates a workspace from the templates (`--platform upwork` or `fiverr`) |
 | `tools/`, `tests/` | yes | A small offline tracker for searches and proposal outcomes |
-| `workspace/` | **no** | Everything about you: rules, profile facts, proof, proposals, tracking, `config.json` |
+| `workspaces/upwork/`, `workspaces/fiverr/` | **no** | Everything about you, per platform: rules, profile facts, proof, proposals, gigs, tracking, `config.json` |
 
-Your personal data never enters this repository. `workspace/` is ignored by git, and the tests run against a made-up fixture profile.
+Your personal data never enters this repository. `workspaces/` is ignored by git, and the tests run against a made-up fixture profile.
 
 ## Quick start
 
 ```bash
-git clone https://github.com/mujtabashamas/upwork-gtm.git
-cd upwork-gtm
+git clone https://github.com/mujtabashamas/upwork-gtm.git freelance-gtm
+cd freelance-gtm
 python3 scripts/init_workspace.py --name "Your Name" --country "Your Country"
 ```
 
