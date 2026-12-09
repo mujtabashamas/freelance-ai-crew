@@ -30,3 +30,6 @@ node_modules/
 
 # Logs
 *.log
+
+# Standalone product repos kept here, each with its own git history
+/products/
