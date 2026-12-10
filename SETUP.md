@@ -1,15 +1,23 @@
 # Setup
 
-About 30 minutes. Steps 1 to 4 are enough for the `/proposal` and `/uma` skills; steps 5 and 6 add the scheduled sweep and Slack alerts.
+About 30 minutes. Steps 1 to 4 are enough for the `/proposal` and `/uma` skills. Steps 5 and 6 add Slack alerts, Slack approval and the scheduled sweep. Step 7 sets up Fiverr.
 
 ## 1. Install the basics
 
-- [Claude Code](https://claude.com/claude-code), signed in.
-- Python 3.11+ and Node.js 20+.
-- Clone this repository and open a terminal in it.
+Prerequisites:
+
+- [Claude Code](https://claude.com/claude-code) CLI, installed and signed in. The sweep calls `claude` from your PATH, or the path in `CLAUDE_BIN`.
+- Python 3.11 or newer.
+- Node.js 22 and npm.
+- macOS (LaunchAgents and Keychain) or Linux (`systemd --user`) if you want the scheduled sweep or the Slack listener.
+- Python tests use `pytest`.
+
+Clone the repository and install the Upwork MCP client:
 
 ```bash
-cd automations/upwork/mcp-client && npm ci && cd ../../..
+git clone https://github.com/mujtabashamas/freelance-ai-crew.git
+cd freelance-ai-crew
+npm ci --prefix automations/upwork/mcp-client
 ```
 
 ## 2. Connect Upwork's MCP server
@@ -66,7 +74,7 @@ python3 automations/upwork/run_sweep.py --check
 
 Now the skills work. In Claude Code, paste a job link and type `/proposal`, or run `/uma audit`.
 
-## 5. Slack alerts (optional)
+## 5. Slack alerts and approval (optional)
 
 Create a Slack app with an incoming webhook for the channel that should receive alerts. The sweep looks for the webhook in this order: the `SLACK_WEBHOOK_URL` environment variable, the file `~/.config/aiovix/upwork-slack.env`, then the macOS Keychain.
 
@@ -84,11 +92,21 @@ Create a Slack app with an incoming webhook for the channel that should receive 
   chmod 600 ~/.config/aiovix/upwork-slack.env
   ```
 
-`automations/upwork/.env.example` lists every value the optional Slack approval listener uses. Never commit real ones. Send a test message:
+Send a test message:
 
 ```bash
 python3 automations/upwork/run_sweep.py --notify-test
 ```
+
+**Approval listener.** To prepare and submit proposals from Slack, set `alerts_only` to `false` in `config.json` and run the listener. It needs a Slack app with Socket Mode, interactivity, and the `connections:write` and `chat:write` scopes. `automations/upwork/.env.example` lists the values it uses, with placeholders. Never commit real ones.
+
+```bash
+python3 automations/upwork/setup_linux_slack.py              # Linux: prompts for values, stores them with mode 0600, installs a user service
+python3 automations/upwork/install_slack_approval.py --channel CHANNEL_ID --approver MEMBER_ID   # macOS: stores tokens in the Keychain, installs a LaunchAgent
+python3 automations/upwork/install_slack_approval.py --check                                      # macOS: check the setup
+```
+
+On macOS the installer refuses to run unless `config.json` has `"scheduled_workflow_approved": true`. Add that key only if you accept the listener running in the background. Only the Slack member set as the approver can submit, and only the preview that is currently pending.
 
 ## 6. Run the sweep
 
@@ -107,6 +125,32 @@ python3 automations/upwork/setup_linux_sweep.py           # Linux: systemd user 
 
 It runs only inside `active_windows` and only while the machine is awake. Stop it with `manual_control.py uninstall` or `setup_linux_sweep.py --remove`.
 
+## 7. Fiverr (optional)
+
+```bash
+python3 scripts/init_workspace.py --platform fiverr --name "Your Name" --country "Your Country"
+```
+
+This creates `workspaces/fiverr/`, which git ignores. Fill in its `config.json`, `AGENTS.md`, `profile/` and `portfolio/` files, then use the `/fiverr` skill. It works in your own signed-in Chrome through Claude in Chrome. Read `automations/fiverr/README.md` first.
+
+## Environment variables
+
+Names only. Put real values in your shell profile, a git-ignored `.env` file, `~/.config/aiovix/upwork-slack.env` (mode `0600`) or the macOS Keychain.
+
+| Name | Used by | Purpose |
+|---|---|---|
+| `UPWORK_GTM_WORKSPACE` | all Upwork scripts | Workspace folder, if not `workspaces/upwork/` |
+| `CLAUDE_BIN` | sweep | Path to the Claude Code CLI, if `claude` is not on PATH |
+| `SLACK_WEBHOOK_URL` | sweep | Incoming webhook for job alerts |
+| `SLACK_BOT_TOKEN` | approval listener | Slack bot token |
+| `SLACK_APP_TOKEN` | approval listener | Socket Mode app token |
+| `SLACK_CHANNEL_ID` | approval listener | Channel for alerts and previews |
+| `SLACK_APPROVER_USER_ID` | approval listener | The only Slack member allowed to submit |
+
+## Daily status log (optional)
+
+`agentic-status/` is local and git-ignored. If it exists, start each day with `python3 agentic-status/log.py new` and log tasks as you go. See the README for the commands.
+
 ## Updating
 
 `git pull` updates the engine. Your workspace is untouched. Run `python3 scripts/init_workspace.py` again to pick up any new starter files; existing files are kept.
@@ -114,8 +158,11 @@ It runs only inside `active_windows` and only while the machine is awake. Stop i
 ## Tests
 
 ```bash
+python3 -m pip install pytest
 python3 -m pytest automations/upwork/tests tests -q
 ```
+
+The tests are offline. They make no Upwork, Slack or Claude calls and use the fixture profile in `automations/upwork/tests/fixtures/workspace/`. Run them before every commit.
 
 ## Troubleshooting
 
