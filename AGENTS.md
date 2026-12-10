@@ -17,3 +17,6 @@ For Fiverr work, use the `/fiverr` skill and read `workspaces/fiverr/AGENTS.md` 
 ## Rules that do not bend
 
 No auto-apply, no scraping, no browser automation of the account, no fake jobs, no feedback manipulation. A proposal is submitted through Upwork's official MCP only after a full preview and a fresh, interactive `I CONFIRM` for that exact proposal.
+
+## Daily status
+At the start of each day run `python3 agentic-status/log.py new`. Mark each task in `agentic-status/tasks.md` as you go (`log.py <task#> x|~|- "what happened"`), record the numbers (`log.py num <key> <value>`) and anything waiting on the owner (`log.py wait "..."`). Format and dashboard: `../agentic-status/README.md`. `agentic-status/` is git-ignored.
